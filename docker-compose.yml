@@ -15,7 +15,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: "2302"
     ports:
-      - "5432:5432"
+      # Host 5433 (nu 5432): pe laptop rulează deja un PostgreSQL local pe 5432.
+      - "5433:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
       # Rulate o singură dată, la primul start al volumului — tabelele + datele de test.
@@ -29,7 +30,8 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      # Host 6380 (nu 6379): 6379 e deja ocupat de alt Redis pe laptop.
+      - "6380:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
