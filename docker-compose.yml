@@ -1,4 +1,4 @@
-# Lecția 7 — checkpoint de proiect: `docker compose up` pornește toată aplicația
+  # Lecția 7 — checkpoint de proiect: `docker compose up` pornește toată aplicația
 # (backend + PostgreSQL + Redis), fără nimic instalat pe laptop în afară de Docker.
 #
 # Backend-ul nu are NIMIC hardcodat despre "docker" — rulează exact același jar,
@@ -13,7 +13,7 @@ services:
     environment:
       POSTGRES_DB: e-commerce
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: "2302"
+      POSTGRES_PASSWORD: "123"
     ports:
       # Host 5433 (nu 5432): pe laptop rulează deja un PostgreSQL local pe 5432.
       - "5433:5432"
@@ -45,8 +45,11 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: dev
       APP_DB_HOST: postgres
-      APP_DB_PASSWORD: "2302"
+      # În rețeaua Docker se folosesc porturile interne (5432/6379), nu cele de pe laptop.
+      APP_DB_PORT: "5432"
+      APP_DB_PASSWORD: "123"
       APP_REDIS_HOST: redis
+      APP_REDIS_PORT: "6379"
     depends_on:
       postgres:
         condition: service_healthy
