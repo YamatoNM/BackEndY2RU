@@ -37,11 +37,16 @@ CREATE TABLE users (
 -- Lecția 13 — refresh token-uri (entitatea RefreshToken).
 CREATE TABLE refresh_tokens (
     id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    token      VARCHAR(255) NOT NULL UNIQUE,
+    token_hash VARCHAR(64)  NOT NULL UNIQUE,
+    family_id  UUID         NOT NULL,
     user_id    BIGINT       NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     expires_at TIMESTAMP    NOT NULL,
     revoked    BOOLEAN      NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP    NOT NULL DEFAULT now()
 );
 
+ CREATE INDEX idx_REFRESH_TOKENS_FAMILY
+ ON REFRESH_TOKENS(FAMILY_ID);
+ CREATE INDEX idx_REFRESH_EXPIRES
+ ON REFRESH_TOKENS(EXPIRES_AT);
 CREATE INDEX idx_refresh_tokens_user ON refresh_tokens (user_id);
